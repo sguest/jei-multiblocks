@@ -1,26 +1,18 @@
 package sguest.jeimultiblocks.emi;
 
-import blusunrize.immersiveengineering.api.Lib;
-import blusunrize.immersiveengineering.api.ManualHelper;
-import blusunrize.immersiveengineering.api.crafting.MultiblockRecipe;
 import blusunrize.immersiveengineering.api.multiblocks.ClientMultiblocks;
 import blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler;
-import blusunrize.lib.manual.ManualInstance;
-import blusunrize.lib.manual.SpecialManualElement;
-import blusunrize.lib.manual.gui.ManualScreen;
-import com.google.gson.JsonObject;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
-import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.DrawableWidget;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 import sguest.jeimultiblocks.ContentHelper;
+import sguest.jeimultiblocks.MultiblockPreview;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -83,7 +75,15 @@ public class EmiMultiblockRecipe implements EmiRecipe {
         int y = 2;
         int x = getDisplayWidth() - 22;
 
-        widgetHolder.add(new MultiblockWidget(multiblock, 30, 20));
+        var preview = new MultiblockPreview(multiblock, inputs.size());
+        var area = preview.getArea();
+        widgetHolder.add(new DrawableWidget(0, 0, area.width(), area.height(),
+                (graphics, mx, my, delta) -> preview.drawWidget(graphics, mx, my)) {
+            @Override
+            public boolean mouseClicked(int mx, int my, int button) {
+                return preview.mouseClicked(mx, my, button);
+            }
+        });
 
         for(EmiIngredient input : getInputs())
         {
