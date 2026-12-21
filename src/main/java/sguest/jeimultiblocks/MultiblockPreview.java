@@ -5,7 +5,9 @@ import blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.IMultib
 import blusunrize.lib.manual.SpecialManualElement;
 import blusunrize.lib.manual.gui.GuiButtonManualNavigation;
 import blusunrize.lib.manual.gui.ManualScreen;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -94,8 +96,23 @@ public class MultiblockPreview {
         graphics.pose().pushPose();
         graphics.pose().translate(offsetX, offsetY, 0);
         graphics.pose().scale(scale, scale, 1);
-        element.render(graphics, screen, 0, 0, (int) ((mouseX - offsetX) / scale), (int) ((mouseY - offsetY) / scale));
+        // JEI and EMI already list the materials. Hide IE's "?" and keep its tooltip closed.
+        element.render(withoutMaterialHint(graphics), screen, 0, 0, 0, 0);
         graphics.pose().popPose();
         for (Button button : buttons) button.render(graphics, x, y, 0);
+    }
+
+    private static GuiGraphics withoutMaterialHint(GuiGraphics graphics) {
+        return new GuiGraphics(Minecraft.getInstance(), graphics.bufferSource()) {
+            @Override
+            public PoseStack pose() {
+                return graphics.pose();
+            }
+
+            @Override
+            public int drawString(Font font, String text, int x, int y, int color) {
+                return 0;
+            }
+        };
     }
 }
