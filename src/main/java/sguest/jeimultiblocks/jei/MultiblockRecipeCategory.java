@@ -1,29 +1,27 @@
  package sguest.jeimultiblocks.jei;
 
- import blusunrize.immersiveengineering.api.Lib;
- import blusunrize.immersiveengineering.api.ManualHelper;
  import blusunrize.immersiveengineering.api.multiblocks.ClientMultiblocks;
  import blusunrize.immersiveengineering.api.multiblocks.ClientMultiblocks.MultiblockManualData;
  import blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler.IMultiblock;
- import blusunrize.lib.manual.ManualInstance;
- import blusunrize.lib.manual.SpecialManualElement;
- import blusunrize.lib.manual.gui.ManualScreen;
- import com.google.gson.JsonObject;
+
  import mezz.jei.api.constants.VanillaTypes;
  import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
  import mezz.jei.api.gui.drawable.IDrawable;
- import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+ import mezz.jei.api.gui.inputs.IJeiGuiEventListener;
+ import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
+ import mezz.jei.api.gui.widgets.IRecipeWidget;
  import mezz.jei.api.helpers.IGuiHelper;
  import mezz.jei.api.recipe.IFocusGroup;
  import mezz.jei.api.recipe.RecipeIngredientRole;
  import mezz.jei.api.recipe.RecipeType;
  import mezz.jei.api.recipe.category.IRecipeCategory;
- import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.navigation.ScreenPosition;
  import net.minecraft.network.chat.Component;
  import net.minecraft.resources.ResourceLocation;
  import net.minecraft.world.item.ItemStack;
  import sguest.jeimultiblocks.ContentHelper;
  import sguest.jeimultiblocks.JeiMultiblocks;
+ import sguest.jeimultiblocks.MultiblockPreview;
 
  public class MultiblockRecipeCategory implements IRecipeCategory<IMultiblock>
  {
@@ -38,15 +36,22 @@
      }
     
      @Override
-     public void draw(IMultiblock multiblock, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY)
+     public void createRecipeExtras(IRecipeExtrasBuilder builder, IMultiblock multiblock, IFocusGroup focuses)
      {
-         ManualInstance manual = ManualHelper.getManual();
-         JsonObject jsonObj = new JsonObject();
-         jsonObj.addProperty("name", multiblock.getUniqueName().toString());
-         SpecialManualElement manualElement = manual.getElementFactory(new ResourceLocation(Lib.MODID, "multiblock")).apply(jsonObj);
-         ManualScreen screen = ManualHelper.getManual().getGui();
-         // Passing 0, 0 for mouse coords because we don't want to render the manual's ingredient list tooltip
-         manualElement.render(guiGraphics, screen, 30, 20, 0, 0);
+         var preview = new PreviewWidget(multiblock, builder.getRecipeSlots().getSlots(RecipeIngredientRole.INPUT).size());
+         builder.addWidget(preview);
+         builder.addGuiEventListener(preview);
+     }
+
+     private static class PreviewWidget extends MultiblockPreview implements IRecipeWidget, IJeiGuiEventListener {
+         PreviewWidget(IMultiblock multiblock, int materialCount) {
+             super(multiblock, materialCount);
+         }
+
+         @Override
+         public ScreenPosition getPosition() {
+             return getArea().position();
+         }
      }
 
      @Override

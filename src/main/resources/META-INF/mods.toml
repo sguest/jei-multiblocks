@@ -33,3 +33,10 @@ credits="The Immersive Engineering team for a great base mod and source of sampl
     versionRange="[${ie_version},)"
     ordering="BEFORE"
     side="BOTH"
+
+[[dependencies.jeimultiblocks]]
+    modId="jei"
+    mandatory=false
+    versionRange="[15.20,)"
+    ordering="NONE"
+    side="CLIENT"
