@@ -150,7 +150,9 @@ tasks.named('processResources', ProcessResources).configure {
         'mc_version': project.mc_version,
         'forge_version': project.forge_version,
         'loader_version_range': project.loader_version_range,
-        'ie_version': "${mc_version}-${ie_version}"
+        'ie_version': "${mc_version}-${ie_version}",
+        'jei_version': "${mc_version}-${jei_version}",
+        'emi_version': "${emi_version}+${mc_version}"
     ]
     inputs.properties replaceProperties
 
