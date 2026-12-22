@@ -72,7 +72,7 @@ jobs:
           file_path: "./build/libs/jeimultiblocks-${{ steps.get-version.outputs.minecraft_version }}-${{ steps.get-version.outputs.mod_version }}.jar"
           game_endpoint: minecraft
           relations: "immersive-engineering:requiredDependency,jei:requiredDependency"
-          game_versions: "Minecraft ${{ steps.get-version.outputs.minecraft_version_base }}:${{ steps.get-version.outputs.minecraft_version }},Java 17,NeoForge"
+          game_versions: "Minecraft ${{ steps.get-version.outputs.minecraft_version_base }}:${{ steps.get-version.outputs.minecraft_version }},Java 17,NeoForge,Environment:Client"
           project_id: 634571
           release_type: release
           token: ${{ secrets.CURSEFORGE_TOKEN }}
